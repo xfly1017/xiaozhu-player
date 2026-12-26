@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-player-bootstrap"
+description = "Enables the player_bootstrap command without any pre-configured scope."
+commands.allow = ["player_bootstrap"]
+
+[[permission]]
+identifier = "deny-player-bootstrap"
+description = "Denies the player_bootstrap command without any pre-configured scope."
+commands.deny = ["player_bootstrap"]

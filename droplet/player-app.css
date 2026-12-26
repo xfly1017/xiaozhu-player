@@ -1,0 +1,40 @@
+html, body { height: 100%; }
+body.media-window {
+  overflow: hidden;
+  --xz-window-frame: #111;
+  --xz-window-ink: #d8d8d8;
+  --xz-window-hover: #292929;
+  --xz-window-press: #373737;
+}
+.player-app .tool-titlebar { height:var(--xz-chrome-height); flex-basis:var(--xz-chrome-height); }
+.player-app .tool-caption, .player-app .series-menu {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  width: max-content;
+  max-width: min(240px, calc(100% - 150px));
+  color: #f5f5f5;
+}
+.player-app .series-menu, .player-app .series-menu:hover {
+  field-sizing: content;
+  appearance: none;
+  padding-right: 23px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23ccc' fill='none'/%3E%3C/svg%3E");
+  background-position: right 6px center;
+  background-repeat: no-repeat;
+}
+.player-app .series-menu:hover { background-color: #343434; }
+.player-app .series-menu[aria-expanded="true"] {
+  background-color: #303030;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2 8l4-4 4 4' stroke='%23ccc' fill='none'/%3E%3C/svg%3E");
+}
+.player-app .series-menu:focus-visible { color: #fff; text-decoration: underline; }
+.player-app .tool-open { display: block; }
+.player-default {
+  position: absolute; top: calc(50% + 46px); left: 50%; transform: translateX(-50%);
+  border: 0; background: transparent; color: #9a9a9a; font: 12px "Segoe UI", "Microsoft YaHei", sans-serif;
+  cursor: pointer; padding: 4px 8px; z-index: 3;
+}
+.player-default:hover { color: #d8d8d8; text-decoration: underline; }
+.has-file .player-default { display: none; }
+.media-window .tool-status { color: #e4e4e4; }

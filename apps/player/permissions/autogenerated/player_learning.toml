@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-player-learning"
+description = "Enables the player_learning command without any pre-configured scope."
+commands.allow = ["player_learning"]
+
+[[permission]]
+identifier = "deny-player-learning"
+description = "Denies the player_learning command without any pre-configured scope."
+commands.deny = ["player_learning"]

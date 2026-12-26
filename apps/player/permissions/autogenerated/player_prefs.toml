@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-player-prefs"
+description = "Enables the player_prefs command without any pre-configured scope."
+commands.allow = ["player_prefs"]
+
+[[permission]]
+identifier = "deny-player-prefs"
+description = "Denies the player_prefs command without any pre-configured scope."
+commands.deny = ["player_prefs"]

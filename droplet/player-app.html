@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小注播放器</title>
+<link rel="stylesheet" href="./tool-window.css">
+<link rel="stylesheet" href="./window-chrome.css">
+<link rel="stylesheet" href="./player-app.css">
+<body class="media-window player-app">
+<header class="tool-titlebar">
+  <div class="tool-caption">将音视频文件拖到这里</div>
+  <span class="tool-brand">小注播放器</span>
+  <div class="tool-actions">
+    <button class="xz-control" type="button" data-action="minimize" aria-label="最小化"></button>
+    <button class="xz-control" type="button" data-action="maximize" aria-label="最大化或还原"></button>
+    <button class="xz-control" type="button" data-action="close" aria-label="关闭"></button>
+  </div>
+</header>
+<main class="tool-content">
+  <button id="openButton" class="tool-open" type="button">打开音视频</button>
+  <button id="defaultButton" class="player-default" type="button">设为默认播放器</button>
+  <div id="content" style="height:100%"></div>
+  <p class="tool-status" role="status"></p>
+</main>
+<script type="module" src="./player-app.mjs"></script>
+</body>
+</html>

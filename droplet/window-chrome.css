@@ -1,0 +1,213 @@
+/* 桌面工具窗口外壳。最小化、最大化、关闭和文档标签都用这里的变量，不要在业务页面另写一套颜色。 */
+:root {
+  --xz-window-frame: #efefef;
+  --xz-window-surface: #ffffff;
+  --xz-window-ink: #1f1f1f;
+  --xz-window-muted: #676767;
+  --xz-window-hover: #e2e2e2;
+  --xz-window-press: #d0d0d0;
+  --xz-window-close-hover: #ed4c4c;
+  --xz-window-close-press: #e96d7a;
+  --xz-window-radius: 10px;
+  --xz-tab-radius: 5px;
+  --xz-chrome-height: 36px;
+  --xz-control-width: 45px;
+}
+
+.xz-library {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--xz-window-radius);
+  background: var(--xz-window-frame);
+  color: var(--xz-window-ink);
+  font: 13px "Segoe UI", "Microsoft YaHei", sans-serif;
+  user-select: none;
+}
+
+.xz-chrome {
+  flex: 0 0 var(--xz-chrome-height);
+  height: var(--xz-chrome-height);
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.xz-tabs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 0 8px;
+  overflow: visible;
+}
+
+.xz-tab {
+  position: relative;
+  flex: 0 1 240px;
+  max-width: 240px;
+  min-width: 64px;
+  height: 26px;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  padding: 0 2px 0 10px;
+  border: 0;
+  border-radius: var(--xz-tab-radius);
+  background: transparent;
+  color: #282828;
+  cursor: pointer;
+}
+
+.xz-tab:not([aria-selected="true"]):hover,
+.xz-tab:not([aria-selected="true"]):hover .xz-tab-title { background: var(--xz-window-hover); }
+.xz-tab:not([aria-selected="true"]):active,
+.xz-tab:not([aria-selected="true"]):active .xz-tab-title { background: var(--xz-window-press); }
+.xz-tab[aria-selected="true"] {
+  height: 32px;
+  margin-bottom: 0;
+  padding-bottom: 5px;
+  border-radius: 8px 8px 0 0;
+  background: var(--xz-window-surface);
+  color: var(--xz-window-ink);
+}
+.xz-tab[aria-selected="true"]::before,
+.xz-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+.xz-tab[aria-selected="true"]::before {
+  left: -8px;
+  background: radial-gradient(circle at 0 0, transparent 8px, var(--xz-window-surface) 8.5px);
+}
+.xz-tab[aria-selected="true"]::after {
+  right: -8px;
+  background: radial-gradient(circle at 100% 0, transparent 8px, var(--xz-window-surface) 8.5px);
+}
+.xz-tab-title {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  line-height: 26px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.xz-tab-title:hover,
+.xz-tab-title:active { background: transparent; }
+
+.xz-tab-close,
+.xz-tab-add {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--xz-window-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.xz-tab-close:hover,
+.xz-tab-add:hover { background: var(--xz-window-hover); }
+.xz-tab-close:active,
+.xz-tab-add:active { background: var(--xz-window-press); }
+.xz-tab-add {
+  align-self: center;
+  margin-left: 5px;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--xz-tab-radius);
+  color: var(--xz-window-muted);
+}
+
+.xz-control img,
+.xz-tab-close img,
+.xz-tab-add img { display: none; }
+.xz-control::before,
+.xz-tab-close::before,
+.xz-tab-add::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+  mask-mode: alpha;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+}
+.xz-tab-close { flex-basis: 18px; width: 18px; height: 18px; margin-bottom: 4px; }
+.xz-tab-close::before { width: 14px; height: 14px; }
+.xz-control[data-action="minimize"]::before { height: 1px; }
+.xz-controls { display: flex; flex: 0 0 auto; }
+.xz-control {
+  box-sizing: border-box;
+  flex: 0 0 var(--xz-control-width);
+  border-radius: 0;
+  margin: 0;
+  width: var(--xz-control-width);
+  height: var(--xz-chrome-height);
+  padding: 0;
+  border: 0;
+  background: var(--xz-window-frame);
+  color: var(--xz-window-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.xz-control:hover { background: var(--xz-window-hover); }
+.xz-control:active { background: var(--xz-window-press); }
+.xz-control[data-action="close"]:hover { background: var(--xz-window-close-hover); color: #fff; }
+.xz-control[data-action="close"]:active { background: var(--xz-window-close-press); color: #fff; }
+.xz-control:focus-visible,
+.xz-tab:focus-visible,
+.xz-tab-close:focus-visible,
+.xz-tab-add:focus-visible { outline: 2px solid #2885d8; outline-offset: -2px; }
+
+.xz-surface {
+  flex: 1;
+  min-height: 0;
+  margin: 0 1px 1px;
+  background: var(--xz-window-surface);
+  position: relative;
+}
+.xz-pane {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  overflow: hidden;
+}
+.xz-pane[hidden] { display: none !important; }
+.xz-open {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #e4e4e4;
+  border-radius: 24px;
+  padding: 12px 24px;
+  background: #fff;
+  color: #777;
+  font: 14px "Segoe UI", "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+}
+.xz-open[hidden] { display: none !important; }

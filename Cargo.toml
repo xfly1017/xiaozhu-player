@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/app-core", "apps/player"]
+resolver = "2"

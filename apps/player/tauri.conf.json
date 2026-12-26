@@ -1,0 +1,19 @@
+{
+  "productName": "小注播放器",
+  "version": "0.1.0",
+  "identifier": "com.xiaozhu.player",
+  "build": {
+    "frontendDist": "../../droplet"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": true,
+    "security": {
+      "capabilities": ["player"]
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["icons/icon.ico"]
+  }
+}

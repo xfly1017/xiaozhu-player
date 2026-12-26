@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-player-pick"
+description = "Enables the player_pick command without any pre-configured scope."
+commands.allow = ["player_pick"]
+
+[[permission]]
+identifier = "deny-player-pick"
+description = "Denies the player_pick command without any pre-configured scope."
+commands.deny = ["player_pick"]
