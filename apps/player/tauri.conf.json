@@ -1,6 +1,6 @@
 {
   "productName": "小注播放器",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "com.xiaozhu.player",
   "build": {
     "frontendDist": "../../droplet"
