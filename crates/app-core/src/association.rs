@@ -227,8 +227,11 @@ mod tests {
             match op {
                 Op::DeleteTree { key } => assert!(key.starts_with(r"Software\Xiaozhu\") || key.starts_with(r"Software\Classes\Xiaozhu.Reader."), "{key}"),
                 Op::DeleteValue { key, name } => {
-                    assert!(key == r"Software\Classes\.pdf\OpenWithProgids" || key == r"Software\RegisteredApplications");
-                    assert!(name == "Xiaozhu.Reader.pdf" || name == "XiaozhuReader");
+                    assert!(matches!((key.as_str(), name.as_str()),
+                        (r"Software\Classes\.pdf\OpenWithProgids", "Xiaozhu.Reader.pdf")
+                        | (r"Software\Classes\.xmind\OpenWithProgids", "Xiaozhu.Reader.xmind")
+                        | (r"Software\RegisteredApplications", "XiaozhuReader")
+                    ), "{key}: {name}");
                 }
                 _ => panic!("unexpected op"),
             }

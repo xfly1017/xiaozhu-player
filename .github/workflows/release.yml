@@ -1,0 +1,58 @@
+name: Windows portable release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and package
+        shell: pwsh
+        run: |
+          $app = switch ($env:GITHUB_REPOSITORY) {
+            'xfly1017/xiaozhu-player' { 'player' }
+            'xfly1017/xiaozhu-browser' { 'reader' }
+            default { throw 'Unexpected source repository' }
+          }
+          $slug = ($env:GITHUB_REPOSITORY -split '/')[1]
+          if ($env:GITHUB_REF_NAME -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid version' }
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          cargo test --locked --release --workspace
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo build --locked --release --manifest-path "apps/$app/Cargo.toml"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = Get-Item -LiteralPath "target/release/xiaozhu-$app.exe"
+          if ($exe.VersionInfo.ProductVersion -ne $version) { throw 'ProductVersion mismatch' }
+          $zip = "$slug-$version-windows-x64-portable.zip"
+          Copy-Item -LiteralPath $exe.FullName -Destination "$slug.exe"
+          Compress-Archive -LiteralPath "$slug.exe" -DestinationPath $zip
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          [IO.File]::WriteAllText("$PWD/$zip.sha256", "$hash  $zip`n", [Text.Encoding]::ASCII)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-portable
+          path: |
+            *.zip
+            *.zip.sha256
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-portable
+      - name: Verify archive and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check ./*.sha256
+          unzip -t ./*.zip
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes "Windows x64 portable. Requires WebView2. The player also requires a registered mpv runtime. See README for details." ./*.zip ./*.sha256
